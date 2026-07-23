@@ -9,9 +9,9 @@
 - [x] Cleaning, database, visualization and analytics scripts verified
 - [x] Final two-page PDF report generated
 - [x] Streamlit and portable HTML dashboards generated
-- [ ] GitHub repository URL: pending publication
-- [ ] Final commit hash: pending publication
-- [ ] Release/tag: v1.0.0 pending publication
+- [x] GitHub repository URL: https://github.com/Soham2500/apexplanet-data-analytics
+- [x] Verified deliverables commit: `cef07b7d4eaee77a731ed6f726ac61300bbada70`
+- [x] Release/tag: `v1.0.0`
 - [ ] Five screen recordings captured
 
 ## Planned recording filenames
