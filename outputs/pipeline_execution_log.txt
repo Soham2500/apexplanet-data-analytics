@@ -1,0 +1,5 @@
+2026-07-23 17:00:41,770 | INFO | Starting end-to-end analytics pipeline
+2026-07-23 17:00:42,543 | INFO | Cleaned dataset loaded: 10194 rows
+2026-07-23 17:00:43,781 | INFO | SQLite database created: {'database': 'C:\\Users\\soham\\Downloads\\apexplanet-data-analytics\\database\\superstore.db', 'orders': 10194, 'customers': 804, 'products': 1862}
+2026-07-23 17:00:59,038 | INFO | Visualization artifacts generated: 14
+2026-07-23 17:01:07,141 | INFO | Pipeline completed successfully

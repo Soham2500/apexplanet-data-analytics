@@ -1,0 +1,48 @@
+name: Analytics pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run cleaning
+        run: python scripts/clean_data.py
+
+      - name: Run analytics pipeline
+        run: python scripts/analytics_pipeline.py
+
+      - name: Execute notebooks
+        shell: bash
+        run: |
+          for notebook in \
+            task_1_eda.ipynb \
+            task_2_sql_analysis.ipynb \
+            task_3_visualization.ipynb \
+            task_4_advanced_analytics.ipynb \
+            task_5_final_pipeline.ipynb
+          do
+            jupyter nbconvert \
+              --to notebook \
+              --execute "notebooks/$notebook" \
+              --output "$notebook" \
+              --output-dir notebooks \
+              --ExecutePreprocessor.timeout=900
+          done
+
+      - name: Verify project
+        run: python scripts/verify_project.py
