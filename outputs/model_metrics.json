@@ -1,0 +1,179 @@
+{
+  "generated_on": "2026-07-23",
+  "kpis": {
+    "rows": 10194,
+    "columns": 28,
+    "total_sales": 2326534.3543,
+    "total_profit": 292296.8145999999,
+    "profit_margin": 0.12563614805849074,
+    "orders": 5111,
+    "customers": 804,
+    "products": 1862,
+    "average_order_value": 455.2013997847779,
+    "date_min": "2023-01-03",
+    "date_max": "2026-12-30"
+  },
+  "statistics": {
+    "sales": {
+      "mean": 228.22585386501862,
+      "median": 53.91,
+      "mode": 12.96,
+      "std": 619.906838779283,
+      "variance": 384284.488765324,
+      "min": 0.4439999999999999,
+      "q1": 17.22,
+      "q3": 209.5,
+      "max": 22638.48,
+      "skewness": 12.983925593888857
+    },
+    "profit": {
+      "mean": 28.67341716696095,
+      "median": 8.69,
+      "std": 232.4651150566215,
+      "min": -6599.978000000001,
+      "max": 8399.975999999999,
+      "skewness": 7.60490589000479,
+      "mean_95pct_ci": [
+        24.16021135116707,
+        33.18662298275483
+      ]
+    },
+    "welch_t_test_consumer_vs_corporate_profit": {
+      "null_hypothesis": "Mean order-line profit is equal for Consumer and Corporate segments.",
+      "alternative_hypothesis": "Mean order-line profit differs between Consumer and Corporate segments.",
+      "alpha": 0.05,
+      "statistic": -0.8813739529533725,
+      "p_value": 0.3781471153458401,
+      "decision": "Fail to reject H0",
+      "consumer_mean": 25.82303470933535,
+      "corporate_mean": 30.501501618122973
+    },
+    "chi_square_region_category": {
+      "null_hypothesis": "Region and product category are independent.",
+      "alternative_hypothesis": "Region and product category are associated.",
+      "alpha": 0.05,
+      "statistic": 5.547234079411671,
+      "p_value": 0.4757663083863718,
+      "degrees_of_freedom": 6,
+      "decision": "Fail to reject H0"
+    }
+  },
+  "time_series": {
+    "monthly_periods": 48,
+    "seasonal_period": 12,
+    "forecast_holdout_months": 6,
+    "moving_average_window": 3,
+    "mae": 19921.561200000004,
+    "rmse": 23874.513992410913
+  },
+  "clustering": {
+    "selected_k": 2,
+    "selection_method": "Highest silhouette score among k=2..7, checked against elbow curve.",
+    "inertia": {
+      "2": 4268.197088760763,
+      "3": 3608.985262424678,
+      "4": 3137.4217118189845,
+      "5": 2805.2007173690267,
+      "6": 2510.913932911287,
+      "7": 2295.5517459271923
+    },
+    "silhouette_scores": {
+      "2": 0.2545631101903496,
+      "3": 0.21641583371377865,
+      "4": 0.22755646630425008,
+      "5": 0.20401603838059923,
+      "6": 0.21088940638771514,
+      "7": 0.2187813927311086
+    },
+    "selected_silhouette": 0.2545631101903496,
+    "cluster_sizes": {
+      "0": 493,
+      "1": 311
+    },
+    "profile": [
+      {
+        "cluster": 0,
+        "total_sales": 1536.23,
+        "total_profit": 97.63,
+        "order_count": 4.97,
+        "average_order_value": 173.87,
+        "average_discount": 0.17,
+        "quantity_purchased": 33.5,
+        "recency_days": 187.03
+      },
+      {
+        "cluster": 1,
+        "total_sales": 5045.56,
+        "total_profit": 785.1,
+        "order_count": 8.57,
+        "average_order_value": 306.66,
+        "average_discount": 0.14,
+        "quantity_purchased": 71.18,
+        "recency_days": 83.58
+      }
+    ]
+  },
+  "profit_model": {
+    "model": "Linear Regression with scaling and one-hot encoding",
+    "target": "profit",
+    "features": [
+      "sales",
+      "quantity",
+      "discount",
+      "shipping_days",
+      "category",
+      "sub_category",
+      "segment",
+      "region",
+      "ship_mode"
+    ],
+    "train_rows": 8155,
+    "test_rows": 2039,
+    "r2": 0.4892661711486789,
+    "mae": 61.68076928026673,
+    "rmse": 214.07020087049088,
+    "top_coefficients": [
+      {
+        "feature": "categorical__sub_category_Copiers",
+        "coefficient": 296.32233429178075
+      },
+      {
+        "feature": "categorical__sub_category_Machines",
+        "coefficient": -188.77607609674087
+      },
+      {
+        "feature": "numeric__sales",
+        "coefficient": 75.00066589640682
+      },
+      {
+        "feature": "categorical__sub_category_Binders",
+        "coefficient": 71.22548896290785
+      },
+      {
+        "feature": "categorical__sub_category_Tables",
+        "coefficient": -62.61390515751789
+      },
+      {
+        "feature": "numeric__discount",
+        "coefficient": -62.35075605942955
+      },
+      {
+        "feature": "categorical__sub_category_Supplies",
+        "coefficient": -47.1582328809682
+      },
+      {
+        "feature": "categorical__category_Technology",
+        "coefficient": 40.380579227096256
+      },
+      {
+        "feature": "categorical__category_Furniture",
+        "coefficient": -35.35309542127371
+      },
+      {
+        "feature": "categorical__sub_category_Furnishings",
+        "coefficient": 33.95517420470471
+      }
+    ],
+    "leakage_note": "Profit was excluded from all predictors; features are available at order-line level."
+  }
+}
